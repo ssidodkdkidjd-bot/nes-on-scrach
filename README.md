@@ -1,4 +1,4 @@
-# NES on Scrach
+# NES on scratch
 
 A Nintendo Entertainment System emulator built with standard Scratch blocks and the built-in Pen extension. Open the editable `.sb3` in Scratch or TurboWarp. TurboWarp is recommended for speed.
 
