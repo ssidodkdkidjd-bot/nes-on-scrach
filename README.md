@@ -1,27 +1,37 @@
 # NES on Scrach
 
-A NES (Nintendo Entertainment System) emulator written entirely in Scratch, playable in Scratch and TurboWarp.
+A Nintendo Entertainment System emulator built with standard Scratch blocks and the built-in Pen extension. Open the editable `.sb3` in Scratch or TurboWarp. TurboWarp is recommended for speed.
 
-## Files
+**AI disclosure:** This emulator and its ROM converter were made entirely with AI.
 
-- `NES_in_Scratch_loader_v9.sb3` — the emulator. Open it in TurboWarp (turbowarp.org) or Scratch. This is the full editable project; `scratch-project.json` is the same project's extracted Scratch source (blocks, variables and lists) for reading the code on GitHub.
-- `NES_ROM_to_Hex_v5.html` — offline converter that turns a local `.nes` ROM file into the hex text the loader's "add game" prompt accepts. Runs fully in the browser; ROMs never leave your device.
+## Start playing
 
-## Supported mappers (37 IDs)
+1. Download `NES_in_Scratch_loader_v10.sb3` and `NES_ROM_to_Hex_v6.html` from the GitHub release.
+2. Open the `.sb3` in Scratch or TurboWarp and click the green flag.
+3. Open the converter HTML locally, select your own `.nes` file (up to 1 MiB), and copy the hex. The converter shows ROM details and can also save the hex as a text file. It doesn't upload anything.
+4. Name the game, paste the hex when asked, then press Enter. In a non-empty library use `A` to add a game. Save the `.sb3` after adding, renaming or removing games so the changes survive reopening.
 
-0, 1, 2, 3, 4 (MMC3), 7, 9 (MMC2), 10 (MMC4), 13, 30, 32, 33, 34, 65 (Irem H3001), 66, 69 (Sunsoft FME-7), 70, 71, 75 (VRC1), 78, 79, 87, 88, 89, 93, 94, 97, 113, 140, 146, 152, 154, 180, 184, 206, 232.
+The v10 download starts with an empty library. Keep your old project and re-add your ROMs if you're moving to v10. Don't share a saved project that contains your ROMs.
 
-## How to use
+## Controls
 
-1. Open the `.sb3` in TurboWarp.
-2. Press the green flag, then `A` to add a game: run the converter HTML, pick a local `.nes` file (up to 1 MiB), and paste the hex it produces.
-3. Type a game's number to play, `M` for the menu, `D<n>` to delete game n.
-4. Save the project (File > Save to your computer) to keep your game library.
+| During a game | Key |
+| --- | --- |
+| Direction pad | Arrow keys |
+| NES A / B | `Z` / `X` |
+| Start / Select | `Enter` / `Space` |
+| Pause / resume | `P` |
+| Step exactly one frame while paused | `F` |
+| Restart from power-on without reloading the ROM | `R` |
+| Mute / unmute | `U` |
+| Return to library | `M` |
 
-Controls: arrows = D-pad, Z = A, X = B, Enter = Start, Space = Select, U = mute.
+In the library, type a game number to play, `N` or `P` to change pages, `A` to add, `R` plus a game number to rename, `D` plus a game number to delete after confirmation, or `H` for help.
 
-## Notes
+## Source and test scope
 
-- No game ROMs are included. Add your own dumps locally with the converter.
-- MMC2/MMC4 and MMC3 timing is approximate; mapper 65/69 IRQs fire on CPU instruction boundaries. Individual games may glitch.
-- No Sunsoft 5B expansion audio, no mapper 30 flash saves, no battery save persistence.
+The v10 `.sb3` is the complete editable source, including Scratch blocks and project assets. `scratch-project-v10.json` holds those same blocks, variables, and lists for reading in GitHub. The converter is a single HTML file. No game ROMs are included.
+
+The release was tested with synthetic cartridges in stock Scratch VM and compiled TurboWarp. All 37 mapper IDs booted a test cartridge; this does not establish compatibility for every commercial title. Mapper IDs: 0, 1, 2, 3, 4, 7, 9, 10, 11, 13, 30, 32, 33, 34, 65, 66, 69, 70, 71, 75, 78, 79, 87, 88, 89, 93, 94, 97, 113, 140, 146, 152, 154, 180, 184, 206 and 232.
+
+Timing is NTSC; MMC2, MMC4 and MMC3 timing is approximate, and mapper 65/69 IRQs fire on CPU instruction boundaries. No battery-backed saves, UNROM 512 flash saves, or Sunsoft 5B expansion audio.
