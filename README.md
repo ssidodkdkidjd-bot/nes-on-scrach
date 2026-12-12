@@ -1,4 +1,4 @@
-# NES on Scratch: Loader v15
+# NES on Scratch: Loader v16
 
 An editable NES emulator built from standard Scratch blocks and the built-in Pen extension. Open the `.sb3` in Scratch or TurboWarp. TurboWarp is recommended for better speed and sound.
 
@@ -6,7 +6,7 @@ An editable NES emulator built from standard Scratch blocks and the built-in Pen
 
 ## Play
 
-1. Open `NES_in_Scratch_loader_v15.sb3` in Scratch or TurboWarp and click the green flag.
+1. Open `NES_in_Scratch_loader_v16.sb3` in Scratch or TurboWarp and click the green flag.
 2. Open `NES_ROM_to_Hex_v8.html` in a browser. Select your own uncompressed `.nes` file (up to 1 MiB). Copy the hex or download it as a text file. The converter runs offline and does not upload anything.
 3. Name the game, paste the hex into the loader, and press Enter. The download starts with an empty library. Keep the old `.sb3` and re-add your ROMs when upgrading.
 4. Save the `.sb3` after changing the library. Don't share a saved project that contains your ROMs.
@@ -23,7 +23,16 @@ While playing, press **P** to pause or resume, **F** to step one frame while pau
 
 In the library, enter a game number to play. Use **A** to add, **N** or **P** to page, **I** plus the game number (like `I2`) to inspect the cartridge header, **R** plus the number to rename, **D** plus the number to delete after confirmation, or **H** for help.
 
-## Battery saves in v15
+## Move battery saves to a new project
+
+The library shows `*` beside entries with a battery save. Type **H** for save instructions and controls.
+
+1. In the old project, save in-game, press and release **M**, then save the `.sb3`.
+2. In the new loader, add the same ROMs and save its `.sb3`. The ROMs must match exactly, but game names and order can differ.
+3. Download and open `NES_Battery_Save_Transfer.html` from the release assets. Select both projects, pick the saves to copy, and download a new project copy. Existing saves are not selected by default, and replacing any of them requires confirmation. Neither original file is changed. The page works offline.
+4. Open the new copy and check your saved progress before deleting either original. The new copy has your ROM library, so do not share it.
+
+## Battery saves introduced in v15
 
 Standard iNES MMC1 and MMC3 cartridges (mappers 1 and 4) with the battery bit set can keep up to 8 KiB of game save data per library entry. Use the game's own save option, press **M** and release it to return to the library, then save your `.sb3` file. Reopen that file and choose the same game to continue. **R** also preserves battery RAM when restarting the game. Closing without returning to the library and saving the project may lose recent progress. Deleting a library entry also deletes its save.
 
@@ -49,4 +58,4 @@ Mapper 69 retains three Sunsoft 5B voices mixed with the four base NES audio cha
 
 The mapper tests use generated cartridges with recognizable data in each bank, CPU boot markers, and no game data. They verify boot, mapped reads, mapper writes, IRQ latches and reset in the stock Scratch VM and compiled TurboWarp. For v15, generated MMC1 and MMC3 cartridges were used to check battery save persistence through reset, library changes and saving and reopening the `.sb3`. Tests ran with the TurboWarp VM interpreter and compiler. A rendered synthetic test matched v14 pixel for pixel at the same frame. The two controller ports were checked for independent serial reads. Tests do not establish commercial compatibility, cycle accuracy, or mobile support. No commercial games were tested.
 
-The `.sb3` is the complete editable source. The v15 Scratch project JSON in the repository contains the same project data extracted for reading. No ROMs are included in either download.
+The `.sb3` is the complete editable source. The v16 Scratch project JSON in the repository contains the same project data extracted for reading. No ROMs are included in either download.
